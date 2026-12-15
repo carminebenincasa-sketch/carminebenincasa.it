@@ -1,0 +1,442 @@
+h2 {
+  font-family: "nyt-cheltenham", georgia, "times new roman", times, serif;
+  font-size: 19px;
+  font-weight: 500;
+  font-style: italic;
+  padding-bottom: 4px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+  margin-bottom: 10px;
+}
+@media screen and (max-width: 350px) {
+  h2 {
+    font-size: 18px;
+    line-height: 1.25;
+  }
+}
+
+p {
+  font-family: "nyt-cheltenham", georgia, "times new roman", times, serif;
+  color: #fff;
+  font-size: 24px;
+  font-weight: 300;
+  line-height: 1.325;
+  margin-bottom: 15px;
+}
+@media screen and (max-width: 350px) {
+  p {
+    font-size: 22px;
+    line-height: 1.25;
+  }
+}
+@media screen and (min-width: 720px) {
+  p {
+    font-size: 29px;
+  }
+}
+
+.g-asset {
+  height: 100vh;
+  position: relative;
+}
+
+.g-header {
+  margin-bottom: 40px;
+  padding: 10px 0 20px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+  border-top: 1px solid rgba(255, 255, 255, 0.4);
+}
+.g-header .g-header-wrap {
+  box-sizing: border-box;
+  width: 100%;
+}
+@media screen and (min-width: 600px) {
+  .g-header {
+    margin-bottom: 65px;
+  }
+}
+.g-header h1 {
+  color: #fff;
+  font-family: "nyt-cheltenham", georgia, "times new roman", times, serif;
+  font-size: 42px;
+  font-weight: 200;
+  margin: 0 auto;
+  max-width: 600px;
+}
+@media screen and (min-width: 600px) {
+  .g-header h1 {
+    font-size: 60px;
+  }
+}
+.g-header .g-byline {
+  color: #fff;
+  font-family: "nyt-cheltenham", georgia, "times new roman", times, serif;
+  font-weight: 500;
+  margin: 10px auto 0 auto;
+  max-width: 600px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.g-header .g-byline .g-byline-two {
+  margin-left: 5px;
+}
+.g-header .g-byline .g-dateline {
+  display: block;
+  opacity: 0.65;
+}
+.g-header .g-byline .g-translation {
+  padding-left: 10px;
+}
+.g-header .g-byline .g-translation a {
+  color: #fff;
+  text-decoration: underline;
+}
+@media screen and (min-width: 600px) {
+  .g-header .g-byline {
+    font-size: 14px;
+    margin-top: 20px;
+    margin-left: 4px;
+  }
+}
+
+.g-image {
+  z-index: 999;
+}
+.g-image figure {
+  height: 100vh;
+}
+.g-image figcaption {
+  box-sizing: border-box;
+  color: #fff;
+  font-family: "nyt-cheltenham", georgia, "times new roman", times, serif;
+  color: #fff;
+  font-size: 24px;
+  font-weight: 300;
+  line-height: 1.325;
+  margin-bottom: 15px;
+  text-shadow: 0px 0px 3px rgba(0, 0, 0, 0.3);
+  text-shadow: 0px 0px 8px rgba(0, 0, 0, 0.25), 1px 1px 1px rgba(0, 0, 0, 0.35), -1px -1px 1px rgba(0, 0, 0, 0.35);
+  max-width: 500px;
+  padding: 20px 5px 20px 20px;
+  position: absolute;
+  top: 50%;
+  transform: translate(0, -50%);
+  z-index: 99;
+}
+@media screen and (max-width: 350px) {
+  .g-image figcaption {
+    font-size: 22px;
+    line-height: 1.25;
+  }
+}
+@media screen and (min-width: 720px) {
+  .g-image figcaption {
+    font-size: 29px;
+  }
+}
+.g-image figcaption p {
+  margin-bottom: 1em;
+}
+@media screen and (min-width: 720px) {
+  .g-image figcaption {
+    left: 10px;
+  }
+}
+@media screen and (min-width: 960px) {
+  .g-image figcaption {
+    left: 40px;
+  }
+}
+.g-image.g-center figcaption {
+  width: 100%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  max-width: 600px;
+}
+.g-image .g-asset-inner {
+  background: #000;
+  height: 100%;
+  left: 0;
+  opacity: 0;
+  pointer-events: none;
+  position: fixed;
+  top: 0;
+  transform: translate3d(0, 0, 0);
+  transition: opacity 0.8s ease-in-out;
+  width: 100%;
+}
+.g-med-scroll .g-image .g-asset-inner {
+  transition: opacity 0.35s ease-in-out;
+}
+.g-fast-scroll .g-image .g-asset-inner {
+  transition: opacity 0.05s ease-in-out;
+}
+.g-image img {
+  display: block;
+  height: 100%;
+  left: 0;
+  max-width: none;
+  -o-object-fit: cover;
+     object-fit: cover;
+  position: absolute;
+  top: 50%;
+  transform: translate3d(0, -50%, 0);
+  width: 100%;
+}
+@media screen and (min-width: 720px) {
+  .g-image img {
+    height: 100%;
+    top: 0;
+    transform: translate3d(0, 0, 0);
+  }
+}
+.g-image .g-crop-top img {
+  -o-object-position: bottom;
+     object-position: bottom;
+}
+.g-image .g-crop-bottom img {
+  -o-object-position: top;
+     object-position: top;
+}
+.g-image .g-crop-left img {
+  -o-object-position: right;
+     object-position: right;
+}
+.g-image .g-crop-right img {
+  -o-object-position: left;
+     object-position: left;
+}
+.g-image.g-active .g-asset-inner {
+  opacity: 1;
+}
+.g-image.g-obit-cover {
+  height: auto;
+  min-height: 100vh;
+}
+.g-image.g-obit-cover figcaption {
+  display: none;
+}
+.g-image.g-obit-cover figure {
+  height: 100%;
+  left: 0;
+  pointer-events: none;
+  position: fixed;
+  top: 0;
+  width: 100%;
+}
+.g-image.g-obit-cover figure svg,
+.g-image.g-obit-cover figure svg g {
+  height: 100%;
+  left: 0;
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+  transform: translate3d(0, 0, 0);
+  width: 100%;
+  z-index: 999;
+}
+.g-image.g-obit-cover figure svg rect,
+.g-image.g-obit-cover figure svg g rect {
+  opacity: 1;
+  transition: opacity 0.8s ease-in-out;
+  transform: translate3d(0, 0, 0);
+}
+.g-med-scroll .g-image.g-obit-cover figure svg rect,
+.g-med-scroll .g-image.g-obit-cover figure svg g rect {
+  transition: opacity 0.35s ease-in-out;
+}
+.g-fast-scroll .g-image.g-obit-cover figure svg rect,
+.g-fast-scroll .g-image.g-obit-cover figure svg g rect {
+  transition: opacity 0.15s ease-in-out;
+}
+.g-image.g-obit-cover figure svg rect.g-active,
+.g-image.g-obit-cover figure svg g rect.g-active {
+  opacity: 0;
+}
+.g-image.g-obit-cover .g-asset-inner {
+  height: 200vh;
+  left: 50%;
+  position: absolute;
+  transform: translate3d(-50%, 0, 0);
+  transition: opacity 0.8s ease-in-out;
+  width: 100%;
+}
+@media screen and (min-width: 720px) {
+  .g-image.g-obit-cover .g-asset-inner {
+    height: 300vh;
+  }
+}
+.g-med-scroll .g-image.g-obit-cover .g-asset-inner {
+  transition: opacity 0.35s ease-in-out;
+}
+.g-fast-scroll .g-image.g-obit-cover .g-asset-inner {
+  transition: opacity 0.05s ease-in-out;
+}
+.g-image.g-obit-cover img {
+  height: 100%;
+  opacity: 1;
+  position: absolute;
+}
+.g-image.g-obit-cover .g-img-text-wrap p {
+  background: rgba(0, 0, 0, 0.8);
+  padding: 20px;
+  text-shadow: 0px 0px 3px rgba(0, 0, 0, 0.3);
+}
+.g-image .g-img-text-wrap {
+  height: 100vh;
+  position: relative;
+  width: 100%;
+}
+.g-image .g-img-text-wrap p {
+  box-sizing: border-box;
+  left: 50%;
+  max-width: 600px;
+  padding: 20px;
+  position: absolute;
+  top: 50%;
+  transform: translate3d(-50%, -50%, 0);
+  width: 100%;
+}
+
+.g-text {
+  height: auto;
+  width: 100%;
+}
+.g-text.g-center .g-asset-inner {
+  height: 100vh;
+}
+.g-text.g-center .g-asset-inner .g-text-wrap {
+  left: 50%;
+  position: absolute;
+  top: 50%;
+  transform: translate3d(-50%, -50%, 0);
+  width: 100%;
+}
+.g-text.g-body .g-text-wrap {
+  padding-bottom: 25vh;
+}
+.g-text.g-body .g-text-wrap p {
+  color: #fff;
+  font-family: "nyt-imperial", georgia, "times new roman", times, serif;
+  font-size: 17px;
+  line-height: 1.4;
+  margin-bottom: 15px;
+}
+.g-text.g-body .g-text-wrap p a {
+  color: #fff;
+  text-decoration: underline;
+}
+@media screen and (min-width: 600px) {
+  .g-text.g-body .g-text-wrap p {
+    font-size: 20px;
+    line-height: 1.45;
+    margin-bottom: 20px;
+  }
+}
+
+.g-text-wrap {
+  box-sizing: border-box;
+  color: #fff;
+  left: 50%;
+  max-width: 600px;
+  padding: 0 20px;
+  position: relative;
+  transform: translate3d(-50%, 0, 0);
+  width: 100%;
+}
+@media screen and (min-width: 600px) {
+  .g-text-wrap {
+    padding: 0px;
+  }
+}
+
+.g-text.g-body .g-text-wrap .g-credits {
+  margin-top: 50px;
+  border-top: 1px solid rgba(255, 255, 255, 0.4);
+  padding-top: 10px;
+}
+.g-text.g-body .g-text-wrap .g-credits p {
+  font-family: "nyt-cheltenham", georgia, "times new roman", times, serif;
+  font-size: 19px;
+  font-weight: 500;
+  font-style: italic;
+  padding-bottom: 4px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+  margin-bottom: 10px;
+  border-bottom: none;
+}
+@media screen and (max-width: 350px) {
+  .g-text.g-body .g-text-wrap .g-credits p {
+    font-size: 18px;
+    line-height: 1.25;
+  }
+}
+
+.g-refers {
+  height: auto;
+}
+.g-refers .g-related-header {
+  border-top: 1px solid rgba(255, 255, 255, 0.4);
+  color: #fff;
+  font-family: "nyt-franklin", arial, helvetica, sans-serif;
+  font-weight: 700;
+  padding: 20px 20px 0;
+}
+@media screen and (min-width: 600px) {
+  .g-refers .g-related-header {
+    padding: 40px 0px 0;
+  }
+}
+
+.g-refer-wrap {
+  margin: 0 auto;
+  max-width: 600px;
+  padding: 100px 0;
+}
+
+.g-refer {
+  margin: 30px 0;
+  position: relative;
+}
+.g-refer a {
+  display: block;
+}
+.g-refer a:hover img {
+  opacity: 0.65;
+}
+.g-refer img {
+  display: block;
+  max-width: none;
+  opacity: 0.45;
+  transition: opacity 0.35s ease-in-out;
+  width: 100%;
+}
+.g-refer .g-refer-meta {
+  bottom: 0;
+  box-sizing: border-box;
+  color: #fff;
+  font-family: "nyt-cheltenham", georgia, "times new roman", times, serif;
+  padding: 20px;
+  position: absolute;
+  text-shadow: 0px 0px 8px rgba(0, 0, 0, 0.25), 1px 1px 1px rgba(0, 0, 0, 0.35), -1px -1px 1px rgba(0, 0, 0, 0.35);
+  width: 100%;
+}
+.g-refer h3 {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+@media screen and (min-width: 600px) {
+  .g-refer h3 {
+    font-size: 32px;
+  }
+}
+.g-refer p {
+  font-size: 18px;
+  line-height: 1.2;
+}
+@media screen and (min-width: 600px) {
+  .g-refer p {
+    font-size: 20px;
+  }
+}
+/*# sourceMappingURL=style.css.map */
