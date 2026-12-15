@@ -46,3 +46,8 @@ body{background:#000}
 .cb-fade.cb-in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.cb-fade{opacity:1;transform:none;transition:none}}
 @media(max-width:767px){.cb-certs{gap:40px;flex-wrap:wrap}}
+/* testo delle fotocamere centrato in verticale accanto alla foto */
+@media (min-width:768px){
+ .cb-prod>.container{position:absolute!important;top:0;left:0;right:0;bottom:0;height:auto;max-width:none}
+ .cb-prod .inner-wrapper{max-width:40%!important;top:50%!important;bottom:auto!important;transform:translateY(-50%);padding-bottom:0!important}
+}
