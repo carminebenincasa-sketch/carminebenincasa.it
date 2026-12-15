@@ -9,7 +9,7 @@ body{background:#000}
 .cb-menu a.on{border-bottom:2px solid #e20612;padding-bottom:3px}
 .cb-burger{display:none;background:none;border:0;color:#fff;font-size:24px;cursor:pointer}
 .paragraph--type--text h2{font-family:'Roboto',sans-serif;font-weight:700;font-size:48px;line-height:1.1;color:#fff;margin:0 0 24px}
-#attrezzatura,#chi-sono{scroll-margin-top:0}
+#chi-sono{scroll-margin-top:0}#attrezzatura{scroll-margin-top:80px}
 /* prodotto con fotocamera a sinistra e testo a destra */
 @media (min-width:768px){
  .paragraph--type--hero-image.paragraph--view-mode--default.rev .inner-wrapper{left:auto!important;right:0!important;padding-left:0!important;padding-right:120px!important;max-width:46%!important}
