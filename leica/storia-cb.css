@@ -28,3 +28,11 @@ body{background:#000}
 .ph-tag{position:absolute;z-index:50;top:96px;right:24px;background:#ffd400;color:#000;font:700 13px/1 'Roboto',sans-serif;padding:8px 12px;border-radius:2px}
 .segnaposto .paragraph{position:relative}
 @media (max-width:767px){.cb-menu{display:none;position:absolute;top:62px;left:0;right:0;background:#121212;padding:12px 24px;border-radius:8px;flex-direction:column}.cb-menu.open{display:flex}.cb-menu a{margin:10px 0}.cb-burger{display:block}.cb-nav{padding:14px 18px}.cb-f1,.cb-f2{flex-direction:column;align-items:flex-start}.cb-f2 a{margin:0 18px 0 0}.cb-footer{padding:40px 24px 24px}}
+/* testo a sinistra + foto verticale a destra */
+.cb-testo-foto{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center;max-width:1280px;margin:0 auto;padding:120px 60px;color:#fff;font-family:'Roboto',sans-serif}
+.cb-tf-testo p{font-size:22px;line-height:1.6;margin:0 0 1em}
+.cb-tf-foto img{width:100%;max-height:88vh;object-fit:cover;display:block}
+.cb-tf-foto .media{opacity:1}
+/* video a tutta larghezza */
+.cb-video{background:#000}.cb-video video{width:100%;display:block;max-height:100vh;background:#000}
+@media(max-width:767px){.cb-testo-foto{grid-template-columns:1fr;padding:70px 24px;gap:30px}}
