@@ -36,3 +36,13 @@ body{background:#000}
 /* video a tutta larghezza */
 .cb-video{background:#000}.cb-video video{width:100%;display:block;max-height:100vh;background:#000}
 @media(max-width:767px){.cb-testo-foto{grid-template-columns:1fr;padding:70px 24px;gap:30px}}
+/* certificazioni: solo loghi piccoli in riga */
+.cb-certs{display:flex;justify-content:center;align-items:flex-start;gap:90px;padding:90px 24px 100px;font-family:'Roboto',sans-serif}
+.cb-cert{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.cb-cert img{height:34px;width:auto}.cb-cert img.lk{height:20px;margin:7px 0}
+.cb-cert span{font-size:12px;color:#9a9a9a;letter-spacing:.03em;max-width:220px;line-height:1.4}
+/* dissolvenza in entrata delle foto */
+.cb-fade{opacity:0;transform:translateY(24px);transition:opacity 1.2s ease,transform 1.2s ease}
+.cb-fade.cb-in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.cb-fade{opacity:1;transform:none;transition:none}}
+@media(max-width:767px){.cb-certs{gap:40px;flex-wrap:wrap}}

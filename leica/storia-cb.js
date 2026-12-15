@@ -9,3 +9,8 @@ document.addEventListener('load',function(e){if(e.target&&e.target.tagName==='IM
 // arrivando da un'altra pagina con #chi-sono o #attrezzatura: riallinea dopo il caricamento delle foto
 addEventListener('load',function(){if(!location.hash)return;var el=document.querySelector(location.hash);if(!el)return;
 [200,700,1500].forEach(function(t){setTimeout(function(){window.scrollTo({top:el.getBoundingClientRect().top+scrollY-(el.id==='chi-sono'?0:80),behavior:'auto'})},t)})});
+// dissolvenza leggera in entrata per foto, carosello, schede fotocamere e video
+(function(){var sel='.foto-piena,.cb-tf-foto,.fancy-slider,.paragraph--type--hero-image.paragraph--view-mode--default,.cb-video,.cb-certs';
+var els=document.querySelectorAll(sel);if(!('IntersectionObserver' in window))return;
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('cb-in');io.unobserve(e.target)}})},{threshold:0.12});
+els.forEach(function(el){if(el.getBoundingClientRect().top<innerHeight)return;el.classList.add('cb-fade');io.observe(el)});})();
