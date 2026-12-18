@@ -35,3 +35,4 @@ h1.t{font-size:clamp(38px,5vw,64px);font-weight:800;text-transform:uppercase;mar
 .contact p{font-size:22px;line-height:1.8}
 footer{padding:40px 5vw;border-top:1px solid #222;font-size:13px;opacity:.6;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 @media(max-width:760px){.menu{display:none;position:fixed;top:70px;left:0;right:0;background:#000;padding:20px 5vw;flex-direction:column}.menu.open{display:flex}.menu a{margin:12px 0}.burger{display:block}.about{grid-template-columns:1fr}}
+@media (orientation: portrait) and (max-width: 900px){.hero .img-grecia{object-position:50% 30%}.hero .img-eutanasia{object-position:78% 50%}.hero .img-podcast{object-position:85% 50%}}
