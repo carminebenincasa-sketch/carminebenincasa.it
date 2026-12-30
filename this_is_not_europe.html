@@ -53,6 +53,8 @@ svg{display:block;width:100%;height:auto;fill:#fff}
 .film .schermo::after{height:25%}
 @supports (-webkit-touch-callout:none){.schermo iframe{height:calc(var(--alto)*1.1)}}
 
+.cop{height:100%;min-height:0}.cop~.giu{z-index:4}
+
 /* apertura */
 .apertura{opacity:0;transition:opacity .2s ease-in-out}.pronto .apertura{opacity:1}
 .titolo{position:relative;z-index:1;text-align:center}
@@ -150,15 +152,18 @@ figcaption{padding-top:7px;font:16px/20px Archivo,serif;opacity:0;transition:opa
 @media (min-width:2200px){.attesa{width:1000px}}
 @media (prefers-reduced-motion:reduce){.pila,.svela,.giu svg{transition-duration:.01s!important}}
 </style>
-</head>
+<link rel="stylesheet" href="css/copertina.css"></head>
 <body>
 <a class="casa" href="/">← CARMINE BENINCASA</a>
 <div class="gira"><svg viewBox="0 0 120 120" aria-hidden="true"><rect x="42" y="18" width="36" height="62" rx="5" fill="none" stroke="#fff" stroke-width="4"/><path d="M20 62a42 42 0 0 0 34 36M100 62a42 42 0 0 1-34 36M54 98l-9-8M54 98l-10 6" fill="none" stroke="#fff" stroke-width="4"/></svg><p>GIRA LO SCHERMO</p></div>
 <img class="attesa" src="wp-content/uploads/2022/01/gif_carmine_benincasa_greci_migranti_916_leica_sl2s_16_9.gif" alt="This Is Not Europe, migranti afghani in Grecia – foto di Carmine Benincasa (1)">
 <main class="palco"><div class="pila">
+<section class="tavola vista" data-tipo="copertina">
+<header class="cop" style="--o:50% 30%"><picture><source media="(orientation: portrait) and (max-width: 900px)" srcset="wp-content/uploads/2022/01/carmine_benincasa_migranti_afghanistan_leica_q2_1_916.jpg"><img src="img/home_grecia_ragazzo.jpg" alt="Un migrante afghano scavalca il filo spinato al porto di Patrasso, foto di Carmine Benincasa" fetchpriority="high"></picture><div class="cap"><h1>This Is Not Europe</h1><p>Come la Grecia tratta i migranti afghani tra violenza e campi lager.</p></div></header>
+<button class="giu" type="button" aria-label="Avanti"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 0v38M1.5 21.5 20 38.5l18.5-17" fill="none" stroke="#fff" stroke-width="4.2"/></svg></button>
+</section>
 <section class="tavola apertura" data-tipo="apertura">
 <div class="schermo" data-video="661590832" data-telefono="661590332" data-parte data-ripete></div>
-<div class="titolo"><h1 class="svela su">THIS IS NOT EUROPE</h1></div>
 <button class="giu" type="button" aria-label="Avanti"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 0v38M1.5 21.5 20 38.5l18.5-17" fill="none" stroke="#fff" stroke-width="4.2"/></svg></button>
 </section>
 <section class="tavola" data-tipo="foto">
@@ -255,12 +260,12 @@ addEventListener('keyup',function(e){if(/^Arrow(Down|Right)$/.test(e.code))cambi
 var tocco=null;
 addEventListener('touchstart',function(e){tocco=e.touches.length===1?{x:e.touches[0].clientX,y:e.touches[0].clientY,t:Date.now()}:null},{passive:true});
 addEventListener('touchend',function(e){if(!tocco)return;var x=e.changedTouches[0].clientX-tocco.x,y=e.changedTouches[0].clientY-tocco.y,v=Math.abs(y)/(Date.now()-tocco.t+1);tocco=null;if(Math.abs(y)>10&&Math.abs(y)>Math.abs(x)&&v>.3)cambia(qui+(y<0?1:-1))},{passive:true});
-uno('.giu').addEventListener('click',function(){cambia(1)});
+tutti('.giu').forEach(function(b){b.addEventListener('click',function(){cambia(qui+1)})});
 addEventListener('resize',misura);
 
 /* apertura: compare quando il video parte, o comunque dopo cinque secondi */
 var via=false,primo=new Video(uno('.apertura .schermo'));
-function apri(){if(via)return;via=true;palco.classList.add('pronto');setTimeout(function(){tavole[0].classList.add('vista')},200)}
+function apri(){if(via)return;via=true;palco.classList.add('pronto')}
 primo.su('playing',apri);setTimeout(apri,5000);
 
 /* video con audio: i due video cambiano audio insieme */

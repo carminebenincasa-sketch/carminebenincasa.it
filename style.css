@@ -73,4 +73,4 @@ footer{padding:40px 5vw;border-top:1px solid #222;font-size:13px;opacity:.6;disp
 .hero.libro:after{background:linear-gradient(0deg,#000d 0%,#0006 30%,#0000 50%)}}
 .hero.libro .cap .autore{display:block;font-size:.95rem;letter-spacing:.18em;text-transform:uppercase;opacity:.85;margin-bottom:.4rem}
 .hero.cippo .cap{max-width:1000px}.hero.cippo h2{font-size:clamp(36px,min(6.4vw,11vh),100px)}
-@media (orientation: portrait) and (max-width: 900px){.hero.cippo img{object-position:70% 50%}}
+@media (orientation: portrait) and (max-width: 900px){.hero.cippo img{object-position:73% 50%}}
