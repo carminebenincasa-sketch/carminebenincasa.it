@@ -1,0 +1,149 @@
+/* carminebenincasa.it: stile di Chi sono, Dicono di me, Podcast e pagina del libro */
+:root{--aria:80px;--lato:20px;--corpo:16px;--riga:22px;--capo:24px}
+@media (min-width:768px){:root{--aria:144px;--lato:60px;--corpo:18px;--riga:25px;--capo:32px}}
+@media (min-width:1200px){:root{--aria:160px;--corpo:20px;--riga:28px;--capo:40px}}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:#000;color:#fff;font-family:Roboto,sans-serif;font-size:16px}
+img,video{max-width:100%}
+h1,h2,p,figure,ul{margin:0}
+.salta{position:absolute;left:8px;top:-60px;z-index:200;padding:12px 16px;background:#fff;color:#000}.salta:focus{top:8px}
+
+/* menu */
+.barra{position:fixed;inset:8px 8px auto;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:18px 32px;border-radius:8px;background:#121212e0;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.barra a{color:#fff;text-decoration:none}
+.nome{font-weight:700;font-size:15px;letter-spacing:.12em}
+.voci a{margin-left:32px;font-size:14px;font-weight:700;opacity:.8}
+.voci a:hover,.voci .qui{opacity:1}
+.voci .qui{padding-bottom:3px;border-bottom:2px solid #e20612}
+.apri{display:none;padding:0;border:0;background:none;color:#fff;font:24px Roboto,sans-serif;cursor:pointer}
+@media (max-width:767px){
+.barra{padding:14px 18px}.apri{display:block}
+.voci{display:none;position:absolute;top:62px;left:0;right:0;flex-direction:column;padding:12px 24px;border-radius:8px;background:#121212}
+.voci.aperte{display:flex}.voci a{margin:10px 0}}
+
+/* copertina: la foto resta ferma mentre il titolo sale e il velo si apre */
+.copertina{height:200vh;margin-bottom:var(--aria)}
+.ferma{position:sticky;top:0;height:100vh;overflow:hidden}
+.quadro{position:relative}
+.quadro img{display:block;width:100%;height:auto}
+.velo{position:absolute;inset:0;background:#000000d9;-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);opacity:var(--resta,1)}
+.velo.sfumato{background:linear-gradient(#00000026 0%,#0000001a 45%,#000000bf 100%);-webkit-backdrop-filter:none;backdrop-filter:none}
+.insegna{position:absolute;left:0;right:0;bottom:0;padding:0 0 168px 24px;opacity:var(--resta,1);transform:translateY(calc((var(--resta,1) - 1)*100%))}
+.insegna>*{max-width:calc(79vw - 24px)}
+.grande{margin-bottom:12px;font-size:40px;line-height:44px;font-weight:700;letter-spacing:-.02em}
+.sotto{font-size:16px;line-height:18px}
+@media (min-width:768px){.insegna{padding:0 0 152px 40px}.insegna>*{max-width:calc(48vw - 40px)}.grande{margin-bottom:26px;font-size:56px;line-height:62px}.sotto{font-size:18px;line-height:20px}}
+@media (min-width:1200px){.insegna{padding:0 0 192px 180px}.insegna>*{max-width:calc(54vw - 180px)}.grande{font-size:72px;line-height:79px}.sotto{font-size:24px;line-height:26px;letter-spacing:-.02em}}
+
+/* blocchi di testo */
+.testo{max-width:calc(1320px + 2*var(--lato));margin:var(--aria) auto;padding:0 var(--lato)}
+.testo h2{margin:12px 0;font-size:24px;line-height:26px;font-weight:700;letter-spacing:-.02em}
+.testo p{margin-bottom:var(--capo);font-size:var(--corpo);line-height:var(--riga)}
+.testo p:last-child{margin-bottom:0}
+.testo a{position:relative;color:#fff;text-decoration:none}
+.testo a::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:4px;background:#d1d1d1}
+.stretto>div{padding:50px 24px 30px}
+@media (min-width:768px){.testo>div{max-width:680px;margin:0 auto}.testo h2{margin:18px 0}.stretto>div{padding:70px 24px 40px}}
+@media (min-width:1200px){.testo>div{max-width:984px;margin:0}.testo h2{font-size:32px;line-height:35px}.stretto>div{margin:0 auto}}
+
+/* testo e foto affiancati */
+.fianco{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center;max-width:1280px;margin:var(--aria) auto;padding:120px 60px}
+.fianco p{margin-bottom:1em;font-size:22px;line-height:1.6}
+.fianco a{color:#fff}
+.fianco img{display:block;width:100%;height:auto;max-height:88vh;object-fit:cover}
+.fianco .intera{max-height:80vh;object-fit:contain}
+.primo{padding-top:40px}
+@media (max-width:767px){.fianco{grid-template-columns:1fr;gap:30px;padding:70px 24px}.primo{padding-top:24px}.alta img,.alta .intera{max-height:none}}
+
+/* foto e video a tutta larghezza */
+.piena{margin:var(--aria) 0}
+.piena img,.piena video{display:block;width:100%;height:auto}
+.piena video{max-height:100vh;background:#000}
+
+/* citazione sopra la foto */
+.cit{position:relative;height:100vh;margin:var(--aria) 0}
+.cit img{display:block;width:100%;height:auto;opacity:var(--luce,0)}
+.detto{position:absolute;top:0;left:0;right:0;height:350px;padding:60px 20px 0;opacity:var(--voce,1);transform:translateY(var(--sale,0px));text-align:center}
+.detto p{position:relative;font-size:24px;line-height:1.1;font-weight:700;letter-spacing:-.02em}
+.detto p::before,.detto p::after{content:"";display:inline-block;position:absolute;width:24px;height:24px;margin:-3px 0 0 -27px;background:url(virgolette.svg) left center/100% no-repeat}
+.detto p::after{margin:-3px 0 0 6px;transform:rotate(180deg)}
+@media (min-width:768px){
+.detto{left:5%;padding:88px 60px 0;text-align:left}
+.detto p{font-size:32px;line-height:1.06}
+.detto p::before{left:-40px;top:0;margin:4px 0 0}.detto p::after{margin-left:8px}}
+@media (min-width:1200px){.detto{left:20%;right:20%}.detto p{max-width:867px;margin:0 auto}}
+@media (max-width:767px){
+.bassa{height:auto;background:#000}.bassa img{object-fit:cover}
+.bassa .detto{top:auto;bottom:0;height:auto;padding:122px 20px 18px;background:linear-gradient(#0000,#000c 55%)}
+.bassa .detto p{font-size:1.3rem;line-height:1.4;text-shadow:0 1px 8px #000c}
+.bassa .detto p{margin-top:28px}}
+
+/* galleria da scorrere */
+.galleria{position:relative;max-width:1400px;margin:var(--aria) auto;padding:40px 0 70px}
+.nastro{display:flex;gap:16px;padding:0 60px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none}
+.nastro::-webkit-scrollbar{display:none}
+.nastro figure{flex:none;width:min(78vw,900px);scroll-snap-align:center}
+.nastro img{display:block;width:100%;height:min(60vw,600px);object-fit:cover}
+.freccia{position:absolute;z-index:2;top:calc(50% - 15px);width:48px;height:48px;padding:0;border:0;border-radius:50%;background:#0000008c;color:#fff;font:26px/48px Roboto,sans-serif;cursor:pointer;transform:translateY(-50%)}
+.freccia:focus-visible{outline:2px solid #fff}.indietro{left:12px}.avanti{right:12px}
+@media (max-width:767px){.freccia{display:none}.nastro{gap:10px;padding:0 24px}.nastro figure{width:86vw}.nastro img{height:62vw}
+.libera{align-items:center;gap:8px;padding:0 12px}.libera figure{width:auto}.libera img{width:auto;max-width:92vw;height:auto;max-height:62vh;object-fit:contain}}
+
+/* fotocamere */
+.prodotto{position:relative;margin:var(--aria) 0}
+.prodotto img{display:block;width:100%;height:auto}
+.scheda{position:absolute;left:0;bottom:0;width:79%;padding:0 0 168px 24px}
+.scheda .sotto{color:#f5f5f5}
+@media (min-width:768px){.scheda{top:50%;bottom:auto;width:40%;padding:0 0 0 40px;transform:translateY(-50%)}.destra .scheda{left:auto;right:0;width:46%;padding:0 120px 0 0}}
+@media (min-width:1200px){.scheda{padding-left:180px}}
+
+/* podcast dentro Chi sono */
+.pod{display:grid;grid-template-columns:1fr auto;gap:7vw;align-items:center;max-width:1100px;margin:var(--aria) auto;padding:90px 60px}
+.pod h2{margin-bottom:22px;font-size:clamp(28px,3.2vw,44px);line-height:1.12}
+.pod p{max-width:32em;margin-bottom:1em;font-size:19px;line-height:1.6}
+.link{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.link a{padding:12px 20px;border:1px solid #fff;color:#fff;font-size:16px;text-decoration:none}
+.link a:hover,.link a:focus-visible{background:#fff;color:#000}
+.pod-video{position:relative;width:min(340px,30vw)}
+.pod-video video{display:block;width:100%;height:auto;aspect-ratio:4/5;background:#000}
+.pod-video button{position:absolute;right:12px;top:12px;padding:10px 14px;border:1px solid #fff8;background:#000c;color:#fff;font:500 14px/1 Roboto,sans-serif;cursor:pointer}
+@media (max-width:767px){.pod{grid-template-columns:1fr;gap:34px;padding:60px 24px}.pod-video{width:100%;max-width:420px}}
+
+/* video da avviare con un clic */
+.guarda{position:relative;aspect-ratio:16/9;margin:var(--aria) 0}
+.guarda button{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:#000 center/cover no-repeat;color:#000;font:16px Roboto,sans-serif;cursor:pointer}
+.guarda button::before{content:"";position:absolute;inset:0;background:#0006}
+.guarda button::after{content:"";position:absolute;left:50%;top:50%;width:86px;height:86px;background:url(play.svg) center/100% no-repeat;transform:translate(-50%,-50%)}
+.guarda span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.guarda iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+@media (min-width:1200px){.guarda button::after{width:100px;height:100px}}
+
+/* certificazioni */
+.marchi{display:flex;justify-content:center;align-items:flex-start;gap:90px;margin-top:var(--aria);padding:90px 24px 100px}
+.marchi div{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.marchi img{width:auto;height:34px}.marchi .lungo{height:20px;margin:7px 0}
+.marchi span{max-width:220px;color:#9a9a9a;font-size:12px;line-height:1.4;letter-spacing:.03em}
+@media (max-width:767px){.marchi{flex-wrap:wrap;gap:40px}}
+
+/* comparsa morbida */
+.nasce{opacity:0;transform:translateY(24px);transition:opacity 1.2s ease,transform 1.2s ease}
+.nasce.nata{opacity:1;transform:none}
+
+/* fondo pagina */
+.piede{margin-top:calc(var(--aria)/2);padding:56px 60px 30px;background:#2b2b2b;color:#bbb}
+.sopra{display:flex;justify-content:space-between;align-items:center;padding-top:22px}
+.firma{position:relative;padding-top:18px;color:#999;font-size:36px;font-weight:300}
+.firma::before{content:"";position:absolute;left:0;top:0;width:36px;height:2px;background:#999}
+.loghi{display:flex;align-items:center;gap:28px}.loghi img{height:26px}.loghi .lungo{height:16px}
+.note{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:40px;padding-top:24px;border-top:1px solid #555;font-size:13px}
+.note a{margin-left:24px;color:#bbb;text-decoration:none}.note a:hover{color:#fff}
+@media (max-width:767px){.piede{padding:40px 24px 24px}.sopra,.note{flex-direction:column;align-items:flex-start}.note a{margin:0 18px 0 0}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.nasce{opacity:1;transform:none;transition:none}}
+
+/* copertine a tutto schermo: sul telefono sempre, nella pagina del libro anche sul computer */
+.quadro:has(.sfumato){height:100%}.quadro:has(.sfumato) img{height:100%;object-fit:cover}
+@media (max-width:767px){
+.quadro{height:100%}.quadro img{height:100%;object-fit:cover}
+.insegna{padding-bottom:90px}.insegna>*{max-width:none;padding-right:24px}
+.scheda{position:static;width:auto;padding:22px 24px 0}}
