@@ -54,7 +54,7 @@ tutti('.galleria').forEach(function(g){
 /* video muti che partono da soli quando si vedono */
 tutti('[data-parte]').forEach(function(v){
  var b=v.parentNode.querySelector('button');
- if(b)b.addEventListener('click',function(){v.muted=!v.muted;if(!v.muted){v.currentTime=0;v.play()}b.textContent=v.muted?'Attiva audio':'Togli audio'});
+ if(b)b.addEventListener('click',function(){v.muted=!v.muted;if(!v.muted){v.currentTime=0;v.play()}b.textContent=document.documentElement.lang==='en'?(v.muted?'Turn sound on':'Turn sound off'):(v.muted?'Attiva audio':'Togli audio')});
  if(fermo){v.controls=true;return}
  new IntersectionObserver(function(l){if(l[l.length-1].isIntersecting){var p=v.play();if(p)p.catch(function(){v.controls=true})}else v.pause()},{threshold:.3}).observe(v);
 });
